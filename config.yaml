@@ -1,0 +1,74 @@
+project:
+  name: DriftGuard AI
+  version: "1.0.0"
+  random_state: 42
+
+data:
+  raw_path: data/raw/telco_churn.csv
+  processed_dir: data/processed
+  reference_dir: data/reference
+  target: Churn
+  id_column: customerID
+
+  numerical_features:
+    - tenure
+    - MonthlyCharges
+    - TotalCharges
+
+  categorical_features:
+    - gender
+    - SeniorCitizen
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+
+split:
+  train_size: 0.60
+  reference_size: 0.20
+  production_size: 0.20
+
+model:
+  artifacts_dir: artifacts
+  prediction_threshold: 0.50
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_leaf: 4
+    class_weight: balanced
+    n_jobs: -1
+
+  logistic_regression:
+    max_iter: 1000
+    class_weight: balanced
+
+monitoring:
+  significance_level: 0.05
+  psi_bins: 10
+  psi_warning_threshold: 0.10
+  psi_critical_threshold: 0.25
+  min_batch_size: 100
+  performance_drop_threshold: 0.05
+  missing_rate_threshold: 0.05
+
+simulation:
+  batch_size: 200
+  default_scenario: normal
+
+storage:
+  database_path: results/driftguard.db
+
+api:
+  host: "127.0.0.1"
+  port: 8000
