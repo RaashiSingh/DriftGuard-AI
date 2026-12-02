@@ -1,0 +1,7 @@
+scenario,batch_size,overall_status,drifted_features,critical_features,warning_features,prediction_psi,prediction_severity,expected_features,detected_expected_features,detection_rate
+normal,500,stable,0,0,0,0.029308,stable,0,0,
+mild_numerical,500,critical,1,1,0,0.005515,stable,1,1,1.0
+severe_numerical,500,critical,1,1,0,0.021938,stable,1,1,1.0
+categorical,500,critical,1,1,0,0.165474,warning,1,1,1.0
+mixed,500,critical,3,3,0,0.313656,critical,3,3,1.0
+unseen_category,500,critical,1,1,0,0.032938,stable,1,1,1.0

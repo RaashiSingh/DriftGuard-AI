@@ -45,3 +45,6 @@ Thumbs.db
 
 # Preserve directory placeholders
 !.gitkeep
+
+# Generated simulation datasets
+data/simulated/
