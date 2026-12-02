@@ -48,3 +48,9 @@ Thumbs.db
 
 # Generated simulation datasets
 data/simulated/
+
+# Local monitoring database
+results/*.db
+results/*.db-journal
+results/*.db-wal
+results/*.db-shm

@@ -1,0 +1,4299 @@
+[
+    {
+        "run_id": "f2397817-216b-4546-b3c3-6a7e917a357c",
+        "timestamp": "2026-12-02T13:33:22.609922+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "normal",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:22.677036+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 0,
+            "drift_percentage": 0.0,
+            "critical_count": 0,
+            "warning_count": 0,
+            "stable_count": 19,
+            "overall_status": "stable",
+            "drifted_features": [],
+            "feature_results": [
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.05041873669268985,
+                    "p_value": 0.2931999909887015,
+                    "test_reliable": true,
+                    "psi": 0.033760432346172764,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.6189777587539254,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.1557153133219225,
+                    "p_value": 0.5610991468841489,
+                    "test_reliable": true,
+                    "psi": 0.003095059618889023,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7123159168976554,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.02930826113075551,
+            "ks_statistic": 0.043995741660752305,
+            "p_value": 0.4567152115964248,
+            "severity": "stable",
+            "drift_detected": false,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.3823740059615981,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.35,
+            "churn_rate_change": -0.02757274662881476
+        },
+        "performance": {
+            "status": "warning",
+            "labels_available": true,
+            "total_samples": 500,
+            "labelled_samples": 500,
+            "label_coverage": 1.0,
+            "actual_churn_rate": 0.262,
+            "metrics": {
+                "accuracy": {
+                    "reference": 0.7714691270404542,
+                    "current": 0.768,
+                    "change": -0.003469127040454212,
+                    "absolute_drop": 0.003469127040454212,
+                    "percentage_point_change": -0.3469127040454212,
+                    "severity": "stable"
+                },
+                "precision": {
+                    "reference": 0.5488721804511278,
+                    "current": 0.5428571428571428,
+                    "change": -0.006015037593985029,
+                    "absolute_drop": 0.006015037593985029,
+                    "percentage_point_change": -0.6015037593985029,
+                    "severity": "stable"
+                },
+                "recall": {
+                    "reference": 0.7807486631016043,
+                    "current": 0.7251908396946565,
+                    "change": -0.055557823406947815,
+                    "absolute_drop": 0.055557823406947815,
+                    "percentage_point_change": -5.5557823406947815,
+                    "severity": "warning"
+                },
+                "f1_score": {
+                    "reference": 0.6445916114790287,
+                    "current": 0.6209150326797386,
+                    "change": -0.023676578799290082,
+                    "absolute_drop": 0.023676578799290082,
+                    "percentage_point_change": -2.3676578799290082,
+                    "severity": "stable"
+                },
+                "roc_auc": {
+                    "reference": 0.8550027125474695,
+                    "current": 0.8329092451229856,
+                    "change": -0.022093467424483926,
+                    "absolute_drop": 0.022093467424483926,
+                    "percentage_point_change": -2.2093467424483926,
+                    "severity": "stable"
+                }
+            },
+            "degraded_metrics": [
+                "recall"
+            ],
+            "confusion_matrix": [
+                [
+                    289,
+                    80
+                ],
+                [
+                    36,
+                    95
+                ]
+            ],
+            "thresholds": {
+                "warning_drop": 0.05,
+                "critical_drop": 0.1
+            }
+        },
+        "overall_status": "warning",
+        "recommendation": "Investigate warning alerts and monitor subsequent batches.",
+        "alerts": [
+            {
+                "alert_id": "98432396-a8b1-4152-bcba-3add550e491f",
+                "timestamp": "2026-12-02T13:33:22.774739+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "warning",
+                "feature": "recall",
+                "message": "recall changed by -5.56 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 1,
+            "critical_alerts": 0,
+            "warning_alerts": 1
+        }
+    },
+    {
+        "run_id": "f1a09dbc-71a5-4838-a701-192fb56b5eb7",
+        "timestamp": "2026-12-02T13:33:22.842490+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "mild_numerical",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 26
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:22.899344+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 1,
+            "drift_percentage": 5.263157894736842,
+            "critical_count": 1,
+            "warning_count": 0,
+            "stable_count": 18,
+            "overall_status": "critical",
+            "drifted_features": [
+                "MonthlyCharges"
+            ],
+            "feature_results": [
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.16017175301632364,
+                    "p_value": 9.680701026132736e-09,
+                    "test_reliable": true,
+                    "psi": 1.3501591412678173,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 1.8393331949652198e-07,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.1557153133219225,
+                    "p_value": 0.5610991468841489,
+                    "test_reliable": true,
+                    "psi": 0.003095059618889023,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7123159168976554,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.005515467136698975,
+            "ks_statistic": 0.031176721078779276,
+            "p_value": 0.8519113137506678,
+            "severity": "stable",
+            "drift_detected": false,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.3885981727345095,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.364,
+            "churn_rate_change": -0.013572746628814747
+        },
+        "performance": {
+            "status": "unavailable",
+            "labels_available": false,
+            "reason": "Ground-truth labels are not available.",
+            "metrics": {},
+            "degraded_metrics": []
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "77767ade-85b2-4ff9-b215-47f6d4f37b37",
+                "timestamp": "2026-12-02T13:33:22.941409+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "MonthlyCharges",
+                "message": "Distribution shift detected in MonthlyCharges. PSI=1.3502",
+                "recommendation": "Investigate changes in feature distribution."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 1,
+            "critical_alerts": 1,
+            "warning_alerts": 0
+        }
+    },
+    {
+        "run_id": "0b7a517c-72f1-4ff7-b7aa-e09f5579ca12",
+        "timestamp": "2026-12-02T13:33:22.997989+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "severe_numerical",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 252
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:23.059725+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 1,
+            "drift_percentage": 5.263157894736842,
+            "critical_count": 1,
+            "warning_count": 0,
+            "stable_count": 18,
+            "overall_status": "critical",
+            "drifted_features": [
+                "MonthlyCharges"
+            ],
+            "feature_results": [
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.5404499645138396,
+                    "p_value": 7.692653061336492e-100,
+                    "test_reliable": true,
+                    "psi": 3.925273912186308,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 1.4616040816539333e-98,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.1557153133219225,
+                    "p_value": 0.5610991468841489,
+                    "test_reliable": true,
+                    "psi": 0.003095059618889023,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7123159168976554,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.021938064181694573,
+            "ks_statistic": 0.047558552164655786,
+            "p_value": 0.36056555098332976,
+            "severity": "stable",
+            "drift_detected": false,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.3981994824517405,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.374,
+            "churn_rate_change": -0.003572746628814738
+        },
+        "performance": {
+            "status": "unavailable",
+            "labels_available": false,
+            "reason": "Ground-truth labels are not available.",
+            "metrics": {},
+            "degraded_metrics": []
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "1f4861b0-0ca7-4be4-9707-3e649df22dce",
+                "timestamp": "2026-12-02T13:33:23.099778+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "MonthlyCharges",
+                "message": "Distribution shift detected in MonthlyCharges. PSI=3.9253",
+                "recommendation": "Investigate changes in feature distribution."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 1,
+            "critical_alerts": 1,
+            "warning_alerts": 0
+        }
+    },
+    {
+        "run_id": "6f247593-28eb-48f3-b4fe-959e21efa7e6",
+        "timestamp": "2026-12-02T13:33:23.151820+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "categorical",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:23.227483+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 1,
+            "drift_percentage": 5.263157894736842,
+            "critical_count": 1,
+            "warning_count": 0,
+            "stable_count": 18,
+            "overall_status": "critical",
+            "drifted_features": [
+                "Contract"
+            ],
+            "feature_results": [
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 183.09703272932197,
+                    "p_value": 1.741744775058727e-40,
+                    "test_reliable": true,
+                    "psi": 0.6427157929975846,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 3.309315072611581e-39,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.05041873669268985,
+                    "p_value": 0.2931999909887015,
+                    "test_reliable": true,
+                    "psi": 0.033760432346172764,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5570799828785329,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.648024485115281,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.49915166219271456,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7371563495677159,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.648024485115281,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.6575223848286049,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.16547360544693895,
+            "ks_statistic": 0.12988502484031228,
+            "p_value": 6.843185576434395e-06,
+            "severity": "warning",
+            "drift_detected": true,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.4323420037628473,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.392,
+            "churn_rate_change": 0.014427253371185278
+        },
+        "performance": {
+            "status": "unavailable",
+            "labels_available": false,
+            "reason": "Ground-truth labels are not available.",
+            "metrics": {},
+            "degraded_metrics": []
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "6b97d4b4-1be7-40f4-9a0f-de018e8648c8",
+                "timestamp": "2026-12-02T13:33:23.302020+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "Contract",
+                "message": "Distribution shift detected in Contract. PSI=0.6427",
+                "recommendation": "Investigate changes in feature distribution."
+            },
+            {
+                "alert_id": "23af5a6e-125e-4df9-82d1-0401926f5f51",
+                "timestamp": "2026-12-02T13:33:23.302020+00:00",
+                "alert_type": "prediction_drift",
+                "severity": "warning",
+                "feature": null,
+                "message": "Prediction distribution changed. PSI=0.1655",
+                "recommendation": "Validate predictions and obtain recent labels."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 2,
+            "critical_alerts": 1,
+            "warning_alerts": 1
+        }
+    },
+    {
+        "run_id": "2c5aca29-c80c-4ab3-8973-cca3b63069a4",
+        "timestamp": "2026-12-02T13:33:23.351806+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "mixed",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 182
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:23.409691+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 3,
+            "drift_percentage": 15.789473684210526,
+            "critical_count": 3,
+            "warning_count": 0,
+            "stable_count": 16,
+            "overall_status": "critical",
+            "drifted_features": [
+                "tenure",
+                "MonthlyCharges",
+                "Contract"
+            ],
+            "feature_results": [
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.42299503193754434,
+                    "p_value": 6.899072946303487e-60,
+                    "test_reliable": true,
+                    "psi": 4.932993977255582,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 1.3108238597976624e-58,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.4145110007097232,
+                    "p_value": 1.8653531721469487e-57,
+                    "test_reliable": true,
+                    "psi": 3.477714477464746,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 1.7720855135396013e-56,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 156.9120644584509,
+                    "p_value": 8.452362816752931e-35,
+                    "test_reliable": true,
+                    "psi": 0.5262196945437188,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 5.353163117276857e-34,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.648024485115281,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.44923649597344306,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7371563495677159,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.648024485115281,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.6575223848286049,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.3136559470480076,
+            "ks_statistic": 0.18648119233498936,
+            "p_value": 1.064565653197523e-11,
+            "severity": "critical",
+            "drift_detected": true,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.4770742956294448,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.472,
+            "churn_rate_change": 0.09442725337118524
+        },
+        "performance": {
+            "status": "unavailable",
+            "labels_available": false,
+            "reason": "Ground-truth labels are not available.",
+            "metrics": {},
+            "degraded_metrics": []
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "47302205-dc5c-4587-ae8e-ef20a9e0deba",
+                "timestamp": "2026-12-02T13:33:23.463696+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "tenure",
+                "message": "Distribution shift detected in tenure. PSI=4.9330",
+                "recommendation": "Investigate changes in feature distribution."
+            },
+            {
+                "alert_id": "bcba8864-0a2e-4d0d-9b92-0a5698c04f96",
+                "timestamp": "2026-12-02T13:33:23.463696+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "MonthlyCharges",
+                "message": "Distribution shift detected in MonthlyCharges. PSI=3.4777",
+                "recommendation": "Investigate changes in feature distribution."
+            },
+            {
+                "alert_id": "ee84e5b8-3ccc-466f-9416-006f5ad76467",
+                "timestamp": "2026-12-02T13:33:23.463696+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "Contract",
+                "message": "Distribution shift detected in Contract. PSI=0.5262",
+                "recommendation": "Investigate changes in feature distribution."
+            },
+            {
+                "alert_id": "e83409a5-a5cf-4add-af7d-3a13d052a2ea",
+                "timestamp": "2026-12-02T13:33:23.463696+00:00",
+                "alert_type": "prediction_drift",
+                "severity": "critical",
+                "feature": null,
+                "message": "Prediction distribution changed. PSI=0.3137",
+                "recommendation": "Validate predictions and obtain recent labels."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 4,
+            "critical_alerts": 4,
+            "warning_alerts": 0
+        }
+    },
+    {
+        "run_id": "c2a710fd-cfe4-4200-9a02-39486505ac0a",
+        "timestamp": "2026-12-02T13:33:23.511858+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "unseen_category",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "critical",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 1,
+            "critical_issues": 1,
+            "warning_issues": 0,
+            "issues": [
+                {
+                    "feature": "PaymentMethod",
+                    "issue_type": "unseen_categories",
+                    "severity": "critical",
+                    "count": 150,
+                    "rate": 0.3,
+                    "details": [
+                        "Digital wallet"
+                    ]
+                }
+            ],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [
+                        "Digital wallet"
+                    ],
+                    "unseen_count": 150
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:23.575983+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 1,
+            "drift_percentage": 5.263157894736842,
+            "critical_count": 1,
+            "warning_count": 0,
+            "stable_count": 18,
+            "overall_status": "critical",
+            "drifted_features": [
+                "PaymentMethod"
+            ],
+            "feature_results": [
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 467.6484363834514,
+                    "p_value": 6.64010870262051e-100,
+                    "test_reliable": true,
+                    "psi": 3.926682014163602,
+                    "new_categories": [
+                        "Digital wallet"
+                    ],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 1.2616206534978969e-98,
+                    "statistically_significant": true,
+                    "severity": "critical",
+                    "drift_detected": true
+                },
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.05041873669268985,
+                    "p_value": 0.2931999909887015,
+                    "test_reliable": true,
+                    "psi": 0.033760432346172764,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.6189777587539254,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.1557153133219225,
+                    "p_value": 0.5610991468841489,
+                    "test_reliable": true,
+                    "psi": 0.003095059618889023,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7123159168976554,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.03293772836003154,
+            "ks_statistic": 0.046854506742370475,
+            "p_value": 0.37855890450679214,
+            "severity": "stable",
+            "drift_detected": false,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.3770113876946075,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.34,
+            "churn_rate_change": -0.03757274662881471
+        },
+        "performance": {
+            "status": "unavailable",
+            "labels_available": false,
+            "reason": "Ground-truth labels are not available.",
+            "metrics": {},
+            "degraded_metrics": []
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "5b593e65-cf9b-4331-96eb-0c2baedd8d69",
+                "timestamp": "2026-12-02T13:33:23.621381+00:00",
+                "alert_type": "data_drift",
+                "severity": "critical",
+                "feature": "PaymentMethod",
+                "message": "Distribution shift detected in PaymentMethod. PSI=3.9267",
+                "recommendation": "Investigate changes in feature distribution."
+            },
+            {
+                "alert_id": "fd6f4536-2240-4823-9191-ebd83afe16d8",
+                "timestamp": "2026-12-02T13:33:23.621381+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "PaymentMethod",
+                "message": "unseen_categories detected in PaymentMethod. Affected records: 150",
+                "recommendation": "Inspect and correct the incoming data."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 2,
+            "critical_alerts": 2,
+            "warning_alerts": 0
+        }
+    },
+    {
+        "run_id": "fd5ea31f-ecfa-4033-bb8e-786a512cf2f7",
+        "timestamp": "2026-12-02T13:33:23.662010+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "performance_degradation",
+        "batch_size": 500,
+        "processing_status": "completed",
+        "processing_reason": null,
+        "data_quality": {
+            "status": "stable",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 0,
+            "critical_issues": 0,
+            "warning_issues": 0,
+            "issues": [],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {
+            "timestamp": "2026-12-02T13:33:23.725806+00:00",
+            "reference_samples": 1409,
+            "current_samples": 500,
+            "total_features": 19,
+            "drifted_feature_count": 0,
+            "drift_percentage": 0.0,
+            "critical_count": 0,
+            "warning_count": 0,
+            "stable_count": 19,
+            "overall_status": "stable",
+            "drifted_features": [],
+            "feature_results": [
+                {
+                    "feature": "MonthlyCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.05041873669268985,
+                    "p_value": 0.2931999909887015,
+                    "test_reliable": true,
+                    "psi": 0.033760432346172764,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.6189777587539254,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TotalCharges",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06163520227111426,
+                    "p_value": 0.1152789371109573,
+                    "test_reliable": true,
+                    "psi": 0.026610103617998846,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "tenure",
+                    "feature_type": "numerical",
+                    "test": "KS",
+                    "statistic": 0.06486728176011355,
+                    "p_value": 0.08498858154318226,
+                    "test_reliable": true,
+                    "psi": 0.023779774308098623,
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 4.692278399512672,
+                    "p_value": 0.19576744551540404,
+                    "test_reliable": true,
+                    "psi": 0.01321901656402232,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingMovies",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.3561687479609716,
+                    "p_value": 0.18673134105685138,
+                    "test_reliable": true,
+                    "psi": 0.009166727393862043,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "MultipleLines",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 3.0718827278350034,
+                    "p_value": 0.21525296439106253,
+                    "test_reliable": true,
+                    "psi": 0.008311932649238775,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "gender",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.876867389275794,
+                    "p_value": 0.17069061692532547,
+                    "test_reliable": true,
+                    "psi": 0.005085160773248632,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "InternetService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.7867182541008668,
+                    "p_value": 0.4092786221780722,
+                    "test_reliable": true,
+                    "psi": 0.004895008552550952,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Dependents",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.6519324823732966,
+                    "p_value": 0.19869611388131433,
+                    "test_reliable": true,
+                    "psi": 0.004419904205424362,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Partner",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.4016933099385405,
+                    "p_value": 0.23644026103865426,
+                    "test_reliable": true,
+                    "psi": 0.0037978269498532636,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.5615456199668039,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineBackup",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.2206738312068013,
+                    "p_value": 0.5431678365235801,
+                    "test_reliable": true,
+                    "psi": 0.0033163451665653553,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "Contract",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 1.1557153133219225,
+                    "p_value": 0.5610991468841489,
+                    "test_reliable": true,
+                    "psi": 0.003095059618889023,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7614916993427734,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "TechSupport",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.9769069965169557,
+                    "p_value": 0.6135745549470863,
+                    "test_reliable": true,
+                    "psi": 0.0026444256604744535,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7771944362663095,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PhoneService",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.6842332583127058,
+                    "p_value": 0.4081328171641838,
+                    "test_reliable": true,
+                    "psi": 0.0019127868315048915,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7069358019439429,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "PaperlessBilling",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.5709447625542922,
+                    "p_value": 0.4498837369879929,
+                    "test_reliable": true,
+                    "psi": 0.0015410759916492575,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.7123159168976554,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "StreamingTV",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.20704631463206966,
+                    "p_value": 0.9016551425870009,
+                    "test_reliable": true,
+                    "psi": 0.000559682406519157,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "OnlineSecurity",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.1756472328694287,
+                    "p_value": 0.9159224161377413,
+                    "test_reliable": true,
+                    "psi": 0.00047389984970603455,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "DeviceProtection",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.17500156370464154,
+                    "p_value": 0.9162181553033065,
+                    "test_reliable": true,
+                    "psi": 0.00047232674091829895,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.9162181553033065,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                },
+                {
+                    "feature": "SeniorCitizen",
+                    "feature_type": "categorical",
+                    "test": "Chi-square",
+                    "statistic": 0.14133609496166422,
+                    "p_value": 0.7069563495181148,
+                    "test_reliable": true,
+                    "psi": 0.0003797387182699167,
+                    "new_categories": [],
+                    "reference_missing_rate": 0.0,
+                    "current_missing_rate": 0.0,
+                    "adjusted_p_value": 0.8395106650527613,
+                    "statistically_significant": false,
+                    "severity": "stable",
+                    "drift_detected": false
+                }
+            ]
+        },
+        "prediction_drift": {
+            "psi": 0.02930826113075551,
+            "ks_statistic": 0.043995741660752305,
+            "p_value": 0.4567152115964248,
+            "severity": "stable",
+            "drift_detected": false,
+            "reference_mean_probability": 0.39572814711900645,
+            "current_mean_probability": 0.3823740059615981,
+            "reference_predicted_churn_rate": 0.37757274662881474,
+            "current_predicted_churn_rate": 0.35,
+            "churn_rate_change": -0.02757274662881476
+        },
+        "performance": {
+            "status": "critical",
+            "labels_available": true,
+            "total_samples": 500,
+            "labelled_samples": 500,
+            "label_coverage": 1.0,
+            "actual_churn_rate": 0.738,
+            "metrics": {
+                "accuracy": {
+                    "reference": 0.7714691270404542,
+                    "current": 0.232,
+                    "change": -0.5394691270404542,
+                    "absolute_drop": 0.5394691270404542,
+                    "percentage_point_change": -53.946912704045424,
+                    "severity": "critical"
+                },
+                "precision": {
+                    "reference": 0.5488721804511278,
+                    "current": 0.45714285714285713,
+                    "change": -0.09172932330827072,
+                    "absolute_drop": 0.09172932330827072,
+                    "percentage_point_change": -9.172932330827072,
+                    "severity": "warning"
+                },
+                "recall": {
+                    "reference": 0.7807486631016043,
+                    "current": 0.21680216802168023,
+                    "change": -0.563946495079924,
+                    "absolute_drop": 0.563946495079924,
+                    "percentage_point_change": -56.3946495079924,
+                    "severity": "critical"
+                },
+                "f1_score": {
+                    "reference": 0.6445916114790287,
+                    "current": 0.29411764705882354,
+                    "change": -0.3504739644202051,
+                    "absolute_drop": 0.3504739644202051,
+                    "percentage_point_change": -35.04739644202051,
+                    "severity": "critical"
+                },
+                "roc_auc": {
+                    "reference": 0.8550027125474695,
+                    "current": 0.1670907548770144,
+                    "change": -0.6879119576704551,
+                    "absolute_drop": 0.6879119576704551,
+                    "percentage_point_change": -68.79119576704551,
+                    "severity": "critical"
+                }
+            },
+            "degraded_metrics": [
+                "accuracy",
+                "precision",
+                "recall",
+                "f1_score",
+                "roc_auc"
+            ],
+            "confusion_matrix": [
+                [
+                    36,
+                    95
+                ],
+                [
+                    289,
+                    80
+                ]
+            ],
+            "thresholds": {
+                "warning_drop": 0.05,
+                "critical_drop": 0.1
+            }
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "e6237137-c261-41bd-b0f9-24e7bf49c8f9",
+                "timestamp": "2026-12-02T13:33:23.833219+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "critical",
+                "feature": "accuracy",
+                "message": "accuracy changed by -53.95 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            },
+            {
+                "alert_id": "1dbdef53-0bcc-4488-80e7-2194b43c5819",
+                "timestamp": "2026-12-02T13:33:23.833219+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "critical",
+                "feature": "recall",
+                "message": "recall changed by -56.39 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            },
+            {
+                "alert_id": "05f58960-0294-48b0-b9e6-c570b510efd4",
+                "timestamp": "2026-12-02T13:33:23.833219+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "critical",
+                "feature": "f1_score",
+                "message": "f1_score changed by -35.05 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            },
+            {
+                "alert_id": "af4b94b1-6999-4bcd-bca9-f714bf25d9c6",
+                "timestamp": "2026-12-02T13:33:23.833219+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "critical",
+                "feature": "roc_auc",
+                "message": "roc_auc changed by -68.79 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            },
+            {
+                "alert_id": "a88b49c7-8fdd-4868-bf43-616b117f071a",
+                "timestamp": "2026-12-02T13:33:23.833219+00:00",
+                "alert_type": "performance_degradation",
+                "severity": "warning",
+                "feature": "precision",
+                "message": "precision changed by -9.17 percentage points.",
+                "recommendation": "Validate labels and investigate model degradation."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 5,
+            "critical_alerts": 4,
+            "warning_alerts": 1
+        }
+    },
+    {
+        "run_id": "f3e8642f-fa47-450d-b280-3286f28b6085",
+        "timestamp": "2026-12-02T13:33:23.884895+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "corrupted_data",
+        "batch_size": 500,
+        "processing_status": "blocked",
+        "processing_reason": "Input contains invalid data or schema errors.",
+        "data_quality": {
+            "status": "critical",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 4,
+            "critical_issues": 4,
+            "warning_issues": 0,
+            "issues": [
+                {
+                    "feature": "tenure",
+                    "issue_type": "invalid_range",
+                    "severity": "critical",
+                    "count": 30,
+                    "rate": 0.06,
+                    "details": null
+                },
+                {
+                    "feature": "MonthlyCharges",
+                    "issue_type": "missing_values",
+                    "severity": "critical",
+                    "count": 50,
+                    "rate": 0.1,
+                    "details": null
+                },
+                {
+                    "feature": "TotalCharges",
+                    "issue_type": "invalid_numeric_values",
+                    "severity": "critical",
+                    "count": 25,
+                    "rate": 0.05,
+                    "details": null
+                },
+                {
+                    "feature": "PaymentMethod",
+                    "issue_type": "unseen_categories",
+                    "severity": "critical",
+                    "count": 40,
+                    "rate": 0.08,
+                    "details": [
+                        "Unknown payment"
+                    ]
+                }
+            ],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 30,
+                    "outside_reference_count": 30
+                },
+                "MonthlyCharges": {
+                    "missing_count": 50,
+                    "missing_rate": 0.1,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 25,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Contract": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [
+                        "Unknown payment"
+                    ],
+                    "unseen_count": 40
+                }
+            }
+        },
+        "data_drift": {},
+        "prediction_drift": {},
+        "performance": {
+            "status": "unavailable",
+            "reason": "Monitoring has not been performed.",
+            "metrics": {}
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "3b72ae85-56bb-4eb5-9767-ba56f44910f2",
+                "timestamp": "2026-12-02T13:33:23.884895+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "tenure",
+                "message": "invalid_range detected in tenure. Affected records: 30",
+                "recommendation": "Inspect and correct the incoming data."
+            },
+            {
+                "alert_id": "71c72f1c-d253-4e9a-a5b1-33408deb89a8",
+                "timestamp": "2026-12-02T13:33:23.884895+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "MonthlyCharges",
+                "message": "missing_values detected in MonthlyCharges. Affected records: 50",
+                "recommendation": "Inspect and correct the incoming data."
+            },
+            {
+                "alert_id": "4fb334e2-f790-44a5-96b8-3906a3f8097a",
+                "timestamp": "2026-12-02T13:33:23.884895+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "TotalCharges",
+                "message": "invalid_numeric_values detected in TotalCharges. Affected records: 25",
+                "recommendation": "Inspect and correct the incoming data."
+            },
+            {
+                "alert_id": "6ff2cebc-9c04-417c-83b2-3726d16d363a",
+                "timestamp": "2026-12-02T13:33:23.884895+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "PaymentMethod",
+                "message": "unseen_categories detected in PaymentMethod. Affected records: 40",
+                "recommendation": "Inspect and correct the incoming data."
+            },
+            {
+                "alert_id": "296662be-bd51-4eb0-b54b-a934c6516420",
+                "timestamp": "2026-12-02T13:33:23.884895+00:00",
+                "alert_type": "processing_blocked",
+                "severity": "critical",
+                "feature": null,
+                "message": "Input contains invalid data or schema errors.",
+                "recommendation": "Resolve input validation issues before retrying."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 5,
+            "critical_alerts": 5,
+            "warning_alerts": 0
+        }
+    },
+    {
+        "run_id": "62552731-1256-4dbb-9316-a92c70984809",
+        "timestamp": "2026-12-02T13:33:23.925990+00:00",
+        "project": "DriftGuard AI",
+        "model_name": "random_forest",
+        "model_version": "1.0.0",
+        "scenario": "missing_column",
+        "batch_size": 500,
+        "processing_status": "blocked",
+        "processing_reason": "Input contains invalid data or schema errors.",
+        "data_quality": {
+            "status": "critical",
+            "total_rows": 500,
+            "expected_feature_count": 19,
+            "missing_columns": [
+                "Contract"
+            ],
+            "extra_columns": [],
+            "duplicate_rows": 0,
+            "duplicate_rate": 0.0,
+            "total_issues": 1,
+            "critical_issues": 1,
+            "warning_issues": 0,
+            "issues": [
+                {
+                    "feature": "Contract",
+                    "issue_type": "missing_column",
+                    "severity": "critical",
+                    "count": 500,
+                    "rate": 1.0,
+                    "details": null
+                }
+            ],
+            "feature_quality": {
+                "tenure": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "MonthlyCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 1
+                },
+                "TotalCharges": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "invalid_range_count": 0,
+                    "outside_reference_count": 0
+                },
+                "gender": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "SeniorCitizen": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Partner": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "Dependents": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PhoneService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "MultipleLines": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "InternetService": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineSecurity": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "OnlineBackup": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "DeviceProtection": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "TechSupport": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingTV": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "StreamingMovies": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaperlessBilling": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                },
+                "PaymentMethod": {
+                    "missing_count": 0,
+                    "missing_rate": 0.0,
+                    "invalid_count": 0,
+                    "unseen_categories": [],
+                    "unseen_count": 0
+                }
+            }
+        },
+        "data_drift": {},
+        "prediction_drift": {},
+        "performance": {
+            "status": "unavailable",
+            "reason": "Monitoring has not been performed.",
+            "metrics": {}
+        },
+        "overall_status": "critical",
+        "recommendation": "Investigate critical alerts before relying on affected predictions.",
+        "alerts": [
+            {
+                "alert_id": "1eb610c4-de94-4514-8b76-a32cb7a6aa86",
+                "timestamp": "2026-12-02T13:33:23.925990+00:00",
+                "alert_type": "data_quality",
+                "severity": "critical",
+                "feature": "Contract",
+                "message": "missing_column detected in Contract. Affected records: 500",
+                "recommendation": "Inspect and correct the incoming data."
+            },
+            {
+                "alert_id": "c2bd0b99-9b2e-4515-8702-46ad4600b5bf",
+                "timestamp": "2026-12-02T13:33:23.925990+00:00",
+                "alert_type": "processing_blocked",
+                "severity": "critical",
+                "feature": null,
+                "message": "Input contains invalid data or schema errors.",
+                "recommendation": "Resolve input validation issues before retrying."
+            }
+        ],
+        "alert_summary": {
+            "total_alerts": 2,
+            "critical_alerts": 2,
+            "warning_alerts": 0
+        }
+    }
+]
