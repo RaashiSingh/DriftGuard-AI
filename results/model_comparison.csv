@@ -1,0 +1,3 @@
+model,cv_roc_auc_mean,cv_roc_auc_std,training_time_seconds
+logistic_regression,0.8442813386317594,0.01919884583956166,0.3518
+random_forest,0.8462443850783263,0.013393077586488503,2.0087
