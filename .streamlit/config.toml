@@ -1,0 +1,19 @@
+[theme]
+base = "dark"
+primaryColor = "#D5F568"
+backgroundColor = "#151916"
+secondaryBackgroundColor = "#222923"
+textColor = "#F1EFE5"
+font = "sans serif"
+
+[server]
+headless = true
+port = 8501
+address = "127.0.0.1"
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
