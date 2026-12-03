@@ -10,6 +10,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![Tests](https://img.shields.io/badge/Local_tests-78_passed-658D39)
 ![Version](https://img.shields.io/badge/Version-1.0.0-394139)
+[![CI](https://github.com/RaashiSingh/DriftGuard-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RaashiSingh/DriftGuard-AI/actions/workflows/ci.yml)
 
 DriftGuard AI is an end-to-end ML observability prototype that detects changes in incoming data, prediction distributions, model performance and data quality. It combines statistical monitoring, a trained churn classifier, a REST API, persistent incident history and an interactive dashboard in one reproducible system.
 
