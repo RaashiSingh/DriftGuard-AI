@@ -1,0 +1,108 @@
+
+name: DriftGuard AI - Continuous Integration
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: driftguard-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and Validate DriftGuard AI
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip check
+
+      - name: Prepare project directories
+        run: |
+          mkdir -p data/raw
+          mkdir -p data/processed
+          mkdir -p data/reference
+          mkdir -p artifacts
+          mkdir -p results
+
+      - name: Download Telco Customer Churn dataset
+        run: |
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv" \
+            --output data/raw/telco_churn.csv
+
+      - name: Validate dataset
+        run: |
+          python -c "import pandas as pd; df = pd.read_csv('data/raw/telco_churn.csv'); assert df.shape == (7043, 21), df.shape; print('Dataset validated:', df.shape)"
+
+      - name: Compile Python source files
+        run: |
+          python -m compileall ml monitoring simulation backend dashboard evaluation tests
+
+      - name: Execute data preprocessing
+        run: python -m ml.preprocessing
+
+      - name: Train and select ML model
+        run: python -m ml.train
+
+      - name: Generate reference baseline
+        run: python -m monitoring.baseline
+
+      - name: Execute automated testing suite
+        run: |
+          python -m pytest \
+            --junitxml=results/pytest-report.xml
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: driftguard-validation-reports
+          path: |
+            results/pytest-report.xml
+            results/model_comparison.json
+            results/model_comparison.csv
+            results/baseline_metrics.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Generate CI summary
+        if: success()
+        run: |
+          echo "## DriftGuard AI - CI Successful" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dependencies installed successfully" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dataset validated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- ML model trained successfully" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Reference baseline generated" >> "$GITHUB_STEP_SUMMARY"
+          echo "- All automated tests passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Validation reports uploaded" >> "$GITHUB_STEP_SUMMARY"
