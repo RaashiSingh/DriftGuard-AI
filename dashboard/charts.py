@@ -6,51 +6,31 @@ from dashboard.components import status_color
 
 
 def style_figure(fig, title, height=380):
-
     fig.update_layout(
-        title={
-            "text": title,
-            "x": 0.04,
-            "font": {
-                "size": 18,
-                "color": COLORS["text"]
-            }
-        },
+        title={"text": title, "x": 0.04, "xanchor": "left",
+               "font": {"size": 18, "color": COLORS["text"]}},
         paper_bgcolor=COLORS["surface"],
         plot_bgcolor=COLORS["surface"],
-        font={
-            "family": "Arial, sans-serif",
-            "color": COLORS["text"],
-            "size": 12
-        },
+        font={"family": "Arial, sans-serif", "color": COLORS["text"], "size": 12},
         height=height,
-        margin={
-            "l": 30,
-            "r": 30,
-            "t": 65,
-            "b": 40
-        },
-        hoverlabel={
-            "bgcolor": COLORS["surface_light"],
-            "font_color": COLORS["text"]
-        },
-        legend={
-            "orientation": "h",
-            "y": -0.15,
-            "x": 0
-        }
+        autosize=True,
+        margin={"l": 45, "r": 40, "t": 85, "b": 75, "autoexpand": True},
+        hoverlabel={"bgcolor": COLORS["surface_light"],
+                    "font_color": COLORS["text"], "bordercolor": COLORS["border"]},
+        legend={"orientation": "h", "y": 1.02, "yanchor": "bottom",
+                "x": 1, "xanchor": "right",
+                "font": {"size": 11, "color": COLORS["text"]}}
     )
-
     fig.update_xaxes(
-        gridcolor=COLORS["border"],
-        zerolinecolor=COLORS["border"]
+        gridcolor=COLORS["border"], zerolinecolor=COLORS["border"],
+        automargin=True, title_standoff=18,
+        tickfont={"size": 11, "color": COLORS["muted"]}
     )
-
     fig.update_yaxes(
-        gridcolor=COLORS["border"],
-        zerolinecolor=COLORS["border"]
+        gridcolor=COLORS["border"], zerolinecolor=COLORS["border"],
+        automargin=True, title_standoff=14,
+        tickfont={"size": 11, "color": COLORS["muted"]}
     )
-
     return fig
 
 
@@ -191,97 +171,73 @@ def feature_drift_chart(
     warning_threshold=0.10,
     critical_threshold=0.25
 ):
-
     if not feature_results:
-
-        return empty_chart(
-            "Feature drift intelligence",
-            "Feature drift results unavailable"
-        )
+        return empty_chart("Feature drift intelligence", "Feature drift results unavailable")
 
     df = pd.DataFrame(feature_results)
+    if not {"psi", "feature", "severity"}.issubset(df.columns):
+        return empty_chart("Feature drift intelligence")
 
-    if "psi" not in df.columns:
-
-        return empty_chart(
-            "Feature drift intelligence"
-        )
-
-    df["psi"] = pd.to_numeric(
-        df["psi"],
-        errors="coerce"
-    )
-
-    df = df.dropna(subset=["psi"])
-
-    df = df.sort_values(
-        "psi",
-        ascending=True
-    )
-
+    df["psi"] = pd.to_numeric(df["psi"], errors="coerce")
+    df = df[df["psi"].notna() & df["psi"].ge(0) & df["psi"].lt(float("inf"))]
+    df = df.sort_values("psi", ascending=False, kind="stable")
     if df.empty:
+        return empty_chart("Feature drift intelligence")
 
-        return empty_chart(
-            "Feature drift intelligence"
-        )
+    features = df["feature"].astype(str).tolist()
+    values = df["psi"].tolist()
+    severities = df["severity"].astype(str).str.lower().tolist()
+    maximum = max(max(values), critical_threshold, 1e-9)
+    fig = go.Figure()
 
-    fig = go.Figure(
-        go.Bar(
-            x=df["psi"],
-            y=df["feature"],
-            orientation="h",
-            marker_color=[
-                status_color(value)
-                for value in df["severity"]
-            ],
-            text=[
-                f"{value:.4f}"
-                for value in df["psi"]
-            ],
-            textposition="outside",
-            cliponaxis=False,
-            hovertemplate=(
-                "%{y}<br>"
-                "PSI: %{x:.4f}"
-                "<extra></extra>"
-            )
-        )
-    )
+    # A shared linear scale and a separate, aligned PSI value column.
+    fig.add_trace(go.Bar(
+        x=[maximum] * len(features), y=features,
+        orientation="h", marker_color=COLORS["surface_light"],
+        width=0.55, hoverinfo="skip", showlegend=False
+    ))
+    fig.add_trace(go.Bar(
+        x=values, y=features, orientation="h", width=0.55,
+        marker_color=[status_color(s) for s in severities],
+        customdata=severities, showlegend=False,
+        hovertemplate="%{y}<br>PSI: %{x:.4f}<br>Severity: %{customdata}<extra></extra>"
+    ))
+    fig.add_trace(go.Scatter(
+        x=[maximum * 1.12] * len(features), y=features,
+        mode="text", text=[f"{v:.4f}" for v in values],
+        textposition="middle right", textfont={"color": COLORS["text"], "size": 12},
+        hoverinfo="skip", showlegend=False, cliponaxis=False
+    ))
 
-    fig.add_vline(
-        x=warning_threshold,
-        line_dash="dot",
-        line_color=COLORS["warning"],
-        annotation_text="Warning"
-    )
+    # Legend entries use the engine's severity colours, without crossing bars.
+    for severity, label in [
+        ("stable", f"Stable: < {warning_threshold:g}"),
+        ("warning", f"Warning: {warning_threshold:g} to < {critical_threshold:g}"),
+        ("critical", f"Critical: ≥ {critical_threshold:g}")
+    ]:
+        fig.add_trace(go.Scatter(
+            x=[None], y=[None], mode="markers", name=label,
+            marker={"color": status_color(severity), "size": 10, "symbol": "square"},
+            hoverinfo="skip", showlegend=True
+        ))
 
-    fig.add_vline(
-        x=critical_threshold,
-        line_dash="dash",
-        line_color=COLORS["critical"],
-        annotation_text="Critical"
-    )
-
+    fig = style_figure(fig, "Feature drift intelligence", max(460, len(features) * 32 + 155))
     fig.update_layout(
-        xaxis_title="Population Stability Index",
-        showlegend=False
+        barmode="overlay", showlegend=True,
+        margin={"l": 145, "r": 30, "t": 115, "b": 65},
+        legend={"orientation": "h", "x": 0, "xanchor": "left", "y": 1.025,
+                "yanchor": "bottom", "itemclick": False, "itemdoubleclick": False,
+                "font": {"size": 11, "color": COLORS["text"]}}
     )
-
     fig.update_xaxes(
-        range=[
-            0,
-            max(
-                df["psi"].max() * 1.25,
-                critical_threshold * 1.5
-            )
-        ]
+        range=[0, maximum * 1.38], showgrid=False, zeroline=False,
+        showticklabels=False, ticks="", title_text="PSI · common linear scale"
     )
-
-    return style_figure(
-        fig,
-        "Feature drift intelligence",
-        max(450, len(df) * 28 + 100)
+    fig.update_yaxes(
+        categoryorder="array", categoryarray=features, autorange="reversed",
+        showgrid=False, zeroline=False, tickfont={"size": 12, "color": COLORS["text"]}
     )
+    return fig
 
 
 def performance_chart(performance):
@@ -356,7 +312,7 @@ def performance_chart(performance):
             name="Production",
             x=names,
             y=current,
-            marker_color=COLORS["critical"],
+            marker_color="#91B8AC",
             text=[
                 f"{value:.1%}"
                 for value in current
@@ -523,11 +479,16 @@ def monitoring_timeline(history):
         showlegend=False
     )
 
-    return style_figure(
-        fig,
-        "Monitoring activity",
-        360
+    fig = style_figure(fig, "Monitoring activity", 420)
+    fig.update_xaxes(
+        tickangle=-25, nticks=6,
+        tickformat="%d %b<br>%H:%M",
+        hoverformat="%d %b %Y, %H:%M:%S",
+        title_standoff=20
     )
+    fig.update_yaxes(rangemode="tozero", tickformat="d", dtick=1)
+    fig.update_layout(margin={"l": 60, "r": 35, "t": 75, "b": 100})
+    return fig
 
 
 def baseline_radar(metrics):
