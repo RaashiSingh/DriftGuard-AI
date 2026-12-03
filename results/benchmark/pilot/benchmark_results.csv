@@ -1,0 +1,10 @@
+run_id,scenario,batch_size,passed,processing_status,overall_status,expected_features,detected_features,missed_features,unexpected_features,feature_evaluation,true_positives,false_positives,false_negatives,true_negatives,prediction_drift_detected,prediction_psi,performance_status,quality_status,unseen_category_detected,false_alarm,total_alerts,critical_alerts,latency_ms,error,seed
+37b27b1d-ab70-4759-ac53-105f9d7a7daf,normal,500,False,completed,warning,[],[],[],[],True,0.0,0.0,0.0,19.0,False,0.02930826113075551,warning,stable,False,True,1,0,493.765,,42
+41961195-0ed5-461f-b876-c284452d699e,mild_numerical,500,True,completed,critical,['MonthlyCharges'],['MonthlyCharges'],[],[],True,1.0,0.0,0.0,18.0,False,0.005515467136698975,unavailable,stable,False,,1,1,420.925,,42
+79f1bd75-feb5-4303-a9e9-78d5ee698fd2,severe_numerical,500,True,completed,critical,['MonthlyCharges'],['MonthlyCharges'],[],[],True,1.0,0.0,0.0,18.0,False,0.021938064181694573,unavailable,stable,False,,1,1,393.54,,42
+3dfed3d5-ed89-45f4-b42e-ef47824e417d,categorical,500,True,completed,critical,['Contract'],['Contract'],[],[],True,1.0,0.0,0.0,18.0,True,0.16547360544693895,unavailable,stable,False,,2,1,408.354,,42
+20b51aaf-d8f8-4da3-bdcf-b56a6601b3bd,mixed,500,True,completed,critical,"['Contract', 'MonthlyCharges', 'tenure']","['Contract', 'MonthlyCharges', 'tenure']",[],[],True,3.0,0.0,0.0,16.0,True,0.3136559470480076,unavailable,stable,False,,4,4,391.856,,42
+6f8c3371-a208-4838-bfa1-b50af33bf6b6,unseen_category,500,True,completed,critical,['PaymentMethod'],['PaymentMethod'],[],[],False,,,,,False,0.03293772836003154,unavailable,critical,True,,2,2,399.823,,42
+029de5f8-314f-4e43-a33c-93ea795df9e3,performance_degradation,500,True,completed,critical,[],[],[],[],False,,,,,False,0.02930826113075551,critical,stable,False,,5,4,437.02,,42
+e05d0827-a1fa-4d90-90ad-b23ebf2ef251,corrupted_data,500,True,blocked,critical,[],[],[],[],False,,,,,False,,unavailable,critical,True,,5,5,247.674,,42
+0242429d-6fc5-4e3f-b3a3-12b148965b70,missing_column,500,True,blocked,critical,[],[],[],[],False,,,,,False,,unavailable,critical,False,,2,2,246.003,,42

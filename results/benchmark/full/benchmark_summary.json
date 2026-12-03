@@ -1,0 +1,145 @@
+{
+    "total_experiments": 180,
+    "completed_experiments": 180,
+    "passed_experiments": 169,
+    "failed_experiments": 11,
+    "error_experiments": 0,
+    "completion_rate": 1.0,
+    "overall_pass_rate": 0.9388888888888889,
+    "scenario_detection_rate": 1.0,
+    "normal_false_alarm_rate": 0.55,
+    "data_quality_protection_rate": 1.0,
+    "feature_metrics": {
+        "evaluated_runs": 100,
+        "true_positives": 120,
+        "false_positives": 24,
+        "false_negatives": 0,
+        "true_negatives": 1756,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1_score": 0.9090909090909091,
+        "false_positive_rate": 0.01348314606741573,
+        "accuracy": 0.9873684210526316
+    },
+    "latency": {
+        "mean_ms": 445.25192222222216,
+        "median_ms": 465.45950000000005,
+        "p95_ms": 625.7379999999999,
+        "min_ms": 224.435,
+        "max_ms": 742.066
+    },
+    "scenario_summary": {
+        "normal": {
+            "completed": 20,
+            "passed": 9,
+            "failed": 11,
+            "errors": 0,
+            "pass_rate": 0.45
+        },
+        "mild_numerical": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "severe_numerical": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "categorical": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "mixed": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "unseen_category": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "performance_degradation": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "corrupted_data": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        },
+        "missing_column": {
+            "completed": 20,
+            "passed": 20,
+            "failed": 0,
+            "errors": 0,
+            "pass_rate": 1.0
+        }
+    },
+    "batch_summary": {
+        "100": {
+            "completed": 45,
+            "passed": 40,
+            "pass_rate": 0.8888888888888888,
+            "mean_latency_ms": 417.61406666666664
+        },
+        "250": {
+            "completed": 45,
+            "passed": 41,
+            "pass_rate": 0.9111111111111111,
+            "mean_latency_ms": 429.1406888888889
+        },
+        "500": {
+            "completed": 45,
+            "passed": 43,
+            "pass_rate": 0.9555555555555556,
+            "mean_latency_ms": 449.34946666666673
+        },
+        "1000": {
+            "completed": 45,
+            "passed": 45,
+            "pass_rate": 1.0,
+            "mean_latency_ms": 484.90346666666665
+        }
+    },
+    "experiment_metadata": {
+        "mode": "full",
+        "timestamp": "2026-12-03T10:20:24.931366+00:00",
+        "model_name": "random_forest",
+        "project_version": "1.0.0",
+        "batch_sizes": [
+            100,
+            250,
+            500,
+            1000
+        ],
+        "seeds": [
+            42,
+            123,
+            202,
+            456,
+            789
+        ],
+        "elapsed_seconds": 80.193,
+        "database_runs_before": 12,
+        "database_runs_after": 12,
+        "database_unchanged": true
+    }
+}

@@ -1,0 +1,2 @@
+batch_size,completed,passed,pass_rate,mean_latency_ms
+500,9,8,0.8888888888888888,382.10666666666674

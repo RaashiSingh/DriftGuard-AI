@@ -1,0 +1,10 @@
+scenario,completed,passed,failed,errors,pass_rate
+normal,1,0,1,0,0.0
+mild_numerical,1,1,0,0,1.0
+severe_numerical,1,1,0,0,1.0
+categorical,1,1,0,0,1.0
+mixed,1,1,0,0,1.0
+unseen_category,1,1,0,0,1.0
+performance_degradation,1,1,0,0,1.0
+corrupted_data,1,1,0,0,1.0
+missing_column,1,1,0,0,1.0
